@@ -1,0 +1,17 @@
+Notebook[{Cell["(* Exercise 1 *)", "Input"], Cell["(* Exact roots *)", 
+   "Input"], 
+  Cell["N[BesselJZero[1, 1]]\nN[BesselJZero[1, 2]]\nN[BesselJZero[1, 3]]", 
+   "Input"], Cell["(* Find Root solutions *)", "Input"], 
+  Cell["FindRoot[BesselJ[1, x] == 0, {x, 4}]\nFindRoot[BesselJ[1, x] == 0, \
+{x, 6.8}]\nFindRoot[BesselJ[1, x] == 0, {x, 9}]", "Input"], 
+  Cell["(* Exercise 2 *)", "Input"], 
+  Cell["Integrate[Sin[x]*Exp[-x], x]\nD[%, x]\nSimplify[%]", "Input"], 
+  Cell["(* Exercise 3 *)", "Input"], Cell["Solve[x*Log[x] - 3*x + 10 == 6, x, \
+Reals]\nN[%]\nNSolve[x*Log[x] - 3*x + 10 == 6, x, Reals]", "Input"], 
+  Cell["(* Exercise 4 *)", "Input"], Cell["DSolve[{Derivative[2][y][x] - \
+x*y[x] == 0, y[0] == 1, Derivative[1][y][0] == \
+(-CubeRoot[3])*(Gamma[2/3]/Gamma[1/3])}, y[x], x]\nPlot[Evaluate[y[x] /. %], \
+{x, -10, 5}, PlotRange -> All]\nNDSolve[{Derivative[2][y][x] - x*y[x] == 0, \
+y[0] == 1, Derivative[1][y][0] == (-CubeRoot[3])*(Gamma[2/3]/Gamma[1/3])}, y, \
+{x, -10, 5}]\nPlot[Evaluate[y[x] /. %], {x, -10, 5}, PlotRange -> All]", 
+   "Input"]}]
