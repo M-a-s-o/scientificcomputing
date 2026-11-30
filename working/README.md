@@ -55,7 +55,7 @@
 ## Lecture 5
 
 - [x] Exercise 1: First three roots of the Bessel function $`J_1(x)`$
-- [x] Exercise 2: Integral of $`f(x) = \sin(x) e^-x`$ and derivative of integral
+- [x] Exercise 2: Integral of $`f(x) = \sin(x) e^{-x}`$ and derivative of integral
 - [x] Exercise 3: Solve $`x \ln(x) -3x+10=6`$ analytically and numerically
 - [x] Exercise 4: Solve initial-value problem analytically and numerically
     ```math
