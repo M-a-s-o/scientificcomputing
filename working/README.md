@@ -55,10 +55,10 @@
 ## Lecture 5
 
 - [x] Exercise 1: First three roots of the Bessel function $`J_1(x)`$
-- [x] Exercise 2: Integral of $`f(x) = \sin(x) e^{-x}`$ and derivative of integral
+- [x] Exercise 2: Integral of $`f(x) = \sin(x)\,e^{-x}`$ and derivative of integral
 - [x] Exercise 3: Solve $`x \ln(x) -3x+10=6`$ analytically and numerically
 - [x] Exercise 4: Solve initial-value problem analytically and numerically
-    ```math
+    $$
         y''(x) -x\,y(x)=0, \quad y(0)=1, \quad y'(0)=- \frac{\sqrt[3]{3}\, \Gamma(2/3)}{\Gamma(1/3)}
-    ```
+    $$
     - [ ] Bonus: Solve it also with scipy
