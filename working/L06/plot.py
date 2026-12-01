@@ -3,6 +3,6 @@ import numpy as np
 
 x = np.linspace(-10, 10)
 plt.plot(x, np.square(x))
-plt.xlabel("x")
+plt.xlabel("$x$")
 plt.ylabel("x^2")
 plt.show()
