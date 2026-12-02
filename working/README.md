@@ -58,5 +58,24 @@
 - [x] Exercise 2: Integral of $`f(x) = \sin(x)\,e^{-x}`$ and derivative of integral
 - [x] Exercise 3: Solve $`x \ln(x) -3x+10=6`$ analytically and numerically
 - [x] Exercise 4: Solve initial-value problem analytically and numerically\
-    $$y''(x) -xy(x)=0, \quad y(0)=1, \quad y'(0)=- \frac{\sqrt[3]{3}\, \Gamma(2/3)}{\Gamma(1/3)}$$
+       $$y''(x) -xy(x)=0, \quad y(0)=1, \quad y'(0)=- \frac{\sqrt[3]{3}\, \Gamma(2/3)}{\Gamma(1/3)}$$
     - [ ] Bonus: Solve it also with scipy
+
+## Lecture 6
+
+- [ ] Exercise 1: Time machine
+- [x] Exercise 2: Parallel universes\
+       See 113414d0955cee195dd31ba8370bdc15294ceae1, 90e58470e1c359d28a4800f8dd598ee830310130, 58e8dd2f6945f05cae69cfbe58359a927338d6f1, and e91268519fdbb5efe0cd14819df4958106ab6334
+- [ ] Exercise 3: Egocentric
+- [ ] Exercise 4: The collaborative disaster
+- [ ] Exercise 5: Ditch Overleaf
+- [x] Exercise 6: My professor is wrong\
+       See https://github.com/dgerosa/scientificcomputing_bicocca_2026/pull/1
+- [ ] Exercise 7: Latexdiff
+- [ ] Exercise 8: Latexdiff again
+
+## Lecture 7
+
+- [x] Exercise 1: The stock market
+- [x] Exercise 2: Consistent plotting
+- [ ] Exercise 3: Scaling
