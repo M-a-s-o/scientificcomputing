@@ -65,7 +65,7 @@
 
 - [ ] Exercise 1: Time machine
 - [x] Exercise 2: Parallel universes\
-       See 113414d0955cee195dd31ba8370bdc15294ceae1, 90e58470e1c359d28a4800f8dd598ee830310130, 58e8dd2f6945f05cae69cfbe58359a927338d6f1, and e91268519fdbb5efe0cd14819df4958106ab6334
+       See [113414d](https://github.com/M-a-s-o/scientificcomputing/commit/113414d0955cee195dd31ba8370bdc15294ceae1), [90e5847](https://github.com/M-a-s-o/scientificcomputing/commit/90e58470e1c359d28a4800f8dd598ee830310130), [58e8dd2](https://github.com/M-a-s-o/scientificcomputing/commit/58e8dd2f6945f05cae69cfbe58359a927338d6f1), and [e912685](https://github.com/M-a-s-o/scientificcomputing/commit/e91268519fdbb5efe0cd14819df4958106ab6334)
 - [ ] Exercise 3: Egocentric
 - [ ] Exercise 4: The collaborative disaster
 - [ ] Exercise 5: Ditch Overleaf
