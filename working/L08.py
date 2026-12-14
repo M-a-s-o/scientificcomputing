@@ -14,7 +14,9 @@ def exercise_02() -> None:
     print("Exercise 02: run this file with pytest")
 
 
-def reference_count(cx, cy, nmax, max_abs, ship):
+def reference_count(
+    cx: float, cy: float, nmax: int, max_abs: float, ship: bool
+) -> int:
     z, c, k = 0j, complex(cx, cy), 0
     for _ in range(nmax):
         if ship:
@@ -26,7 +28,7 @@ def reference_count(cx, cy, nmax, max_abs, ship):
     return k
 
 
-def test_get_counts_known_points():
+def test_get_counts_known_points() -> None:
     for ship in (False, True):
         counts = get_counts(np.array([0.0, 10.0]), np.array([0.0]), 50, 2, ship)
         assert counts.shape == (2, 1)
@@ -34,7 +36,7 @@ def test_get_counts_known_points():
         assert counts[1, 0] == 0  # c = 10 escapes
 
 
-def test_get_counts_reference():
+def test_get_counts_reference() -> None:
     x = np.linspace(-2, 1, 15)
     y = np.linspace(-1.5, 1.5, 11)
     for ship, max_abs in ((False, 2), (True, 4)):
@@ -46,7 +48,7 @@ def test_get_counts_reference():
                 )
 
 
-def test_hilbert():
+def test_hilbert() -> None:
     expected = np.array(
         [[1, 1 / 2, 1 / 3], [1 / 2, 1 / 3, 1 / 4], [1 / 3, 1 / 4, 1 / 5]]
     )
@@ -54,7 +56,7 @@ def test_hilbert():
     assert np.array_equal(hilbert(6), hilbert(6).T)
 
 
-def test_get_triangle():
+def test_get_triangle() -> None:
     assert get_triangle(1) == [[1]]
     assert get_triangle(5) == [
         [1],
@@ -65,7 +67,7 @@ def test_get_triangle():
     ]
 
 
-def test_get_triangle_errors():
+def test_get_triangle_errors() -> None:
     for bad, error in ((0, ValueError), (-3, ValueError), (2.5, TypeError)):
         try:
             get_triangle(bad)  # pyright: ignore
@@ -77,7 +79,9 @@ def test_get_triangle_errors():
 
 
 @jit
-def get_counts(x, y, Nmax, max_abs, ship):
+def get_counts(
+    x: np.ndarray, y: np.ndarray, Nmax: int, max_abs: float, ship: bool
+) -> np.ndarray:
     counts = np.zeros((len(x), len(y)), dtype=np.int64)
     for i in range(len(x)):
         for j in range(len(y)):
