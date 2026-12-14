@@ -79,3 +79,10 @@
 - [x] Exercise 1: The stock market
 - [x] Exercise 2: Consistent plotting
 - [ ] Exercise 3: Scaling
+
+## Lecture 8
+
+- [ ] Exercise 1: I love pip
+- [x] Exercise 2: My own test
+- [ ] Exercise 3: How do professionals do it?
+- [x] Exercise 4: So slow
