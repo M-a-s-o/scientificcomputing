@@ -86,8 +86,8 @@ def exercise_06() -> None:
     print(convert_type("1"))
     print(convert_type(""))
     try:
-        print(convert_type(0))
-        print(convert_type(0.0))
+        print(convert_type(0))  # pyright: ignore
+        print(convert_type(0.0))  # pyright: ignore
     except TypeError:
         print("Type error caught")
 
@@ -197,24 +197,27 @@ def exercise_09() -> None:
     print(f"z-score    : {(mean - exact) / sem}")
 
 
+# This function is defined at the module level so that it can be imported in
+# exercise 2 of lecture 8
+def get_triangle(n: int) -> list[list[int]]:
+    if not isinstance(n, int):
+        raise TypeError("n must be an integer")
+    if n < 1:
+        raise ValueError("n must be positive")
+
+    rows: list[list[int]] = []
+    r: list[int] = [1]
+    rows.append(r)
+    for _ in range(1, n):
+        r = [x + y for x, y in itertools.pairwise(r)]
+        r.insert(0, 1)
+        r.append(1)
+        rows.append(r)
+    return rows
+
+
 def exercise_12() -> None:
     print("\n\nExercise 12:")
-
-    def get_triangle(n: int) -> list[list[int]]:
-        if not isinstance(n, int):
-            raise TypeError("n must be an integer")
-        if n < 1:
-            raise ValueError("n must be non-zero")
-
-        rows: list[list[int]] = []
-        r: list[int] = [1]
-        rows.append(r)
-        for _ in range(1, n):
-            r = [x + y for x, y in itertools.pairwise(r)]
-            r.insert(0, 1)
-            r.append(1)
-            rows.append(r)
-        return rows
 
     def pretty_print(triangle: list[list[int]]) -> None:
         char_max = len(str(max(triangle[-1])))

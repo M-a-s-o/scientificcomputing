@@ -2,9 +2,78 @@ import cProfile
 import pstats
 import time
 
+import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
+from L01 import get_triangle
+from L04 import hilbert
 from numba import jit
+
+
+def exercise_02() -> None:
+    print("Exercise 02: run this file with pytest")
+
+
+def reference_count(cx, cy, nmax, max_abs, ship):
+    z, c, k = 0j, complex(cx, cy), 0
+    for _ in range(nmax):
+        if ship:
+            z = complex(abs(z.real), abs(z.imag))
+        z = z * z + c
+        if abs(z) > max_abs:
+            break
+        k += 1
+    return k
+
+
+def test_get_counts_known_points():
+    for ship in (False, True):
+        counts = get_counts(np.array([0.0, 10.0]), np.array([0.0]), 50, 2, ship)
+        assert counts.shape == (2, 1)
+        assert counts[0, 0] == 50  # c = 0 never escapes
+        assert counts[1, 0] == 0  # c = 10 escapes
+
+
+def test_get_counts_reference():
+    x = np.linspace(-2, 1, 15)
+    y = np.linspace(-1.5, 1.5, 11)
+    for ship, max_abs in ((False, 2), (True, 4)):
+        counts = get_counts(x, y, 30, max_abs, ship)
+        for i, cx in enumerate(x):
+            for j, cy in enumerate(y):
+                assert counts[i, j] == reference_count(
+                    cx, cy, 30, max_abs, ship
+                )
+
+
+def test_hilbert():
+    expected = np.array(
+        [[1, 1 / 2, 1 / 3], [1 / 2, 1 / 3, 1 / 4], [1 / 3, 1 / 4, 1 / 5]]
+    )
+    assert np.allclose(hilbert(3), expected)
+    assert np.array_equal(hilbert(6), hilbert(6).T)
+
+
+def test_get_triangle():
+    assert get_triangle(1) == [[1]]
+    assert get_triangle(5) == [
+        [1],
+        [1, 1],
+        [1, 2, 1],
+        [1, 3, 3, 1],
+        [1, 4, 6, 4, 1],
+    ]
+
+
+def test_get_triangle_errors():
+    for bad, error in ((0, ValueError), (-3, ValueError), (2.5, TypeError)):
+        try:
+            get_triangle(bad)  # pyright: ignore
+        except error:
+            continue
+        raise AssertionError(
+            f"get_triangle({bad!r}) should raise {error.__name__}"
+        )
 
 
 @jit
@@ -71,7 +140,6 @@ def L03_exercise_07() -> None:
 def exercise_04() -> None:
     print("Exercise 4:")
     import L03
-    import matplotlib
 
     matplotlib.use("Agg")  # No window, so plt.show does not block
 
@@ -104,4 +172,5 @@ def exercise_04() -> None:
 
 
 if __name__ == "__main__":
+    exercise_02()
     exercise_04()

@@ -59,17 +59,19 @@ def exercise_01() -> None:
     print("z-score       :", (mean - true) / sem)
 
 
+# This function is defined at the module level so that it can be imported in
+# exercise 2 of lecture 8
+def hilbert(n: int) -> np.ndarray:
+    row = np.arange(1, n + 1, dtype=np.float64)[:, np.newaxis]
+    col = np.arange(1, n + 1, dtype=np.float64)
+
+    hil = row + col - 1
+
+    hil = np.reciprocal(hil)
+    return hil
+
+
 def exercise_06() -> None:
-    def hilbert(n: int) -> np.ndarray:
-        row = np.arange(1, n + 1)[:, np.newaxis]
-        col = np.arange(1, n + 1)
-
-        hil = np.ones((n, n), dtype=np.float64)
-        hil = row + col - hil
-
-        hil = np.reciprocal(hil)
-        return hil
-
     diffs: list[np.float64] = []
     dims = range(2, 14)
     rng = np.random.default_rng(123)
