@@ -1,5 +1,25 @@
 # Exercises completed
 
+The exercises are written in plain text files rather than notebooks.
+They were tested with Python versions:
+
+- 3.11.5
+- 3.14.10
+- 3.15.2
+
+They do not work with versions before 3.10 due to type hints.
+A pip `requirements.txt` file is provided in this directory for the necessary packages.
+
+Lecture 5 has three files:
+
+- `L05.wln`: native plain-text notebook format used by Wolfram Language JavaScript Notebook
+- `L05.wls`: WolframScript file
+- `L05_mathematica.nb`: Mathematica notebook
+
+The files do the same thing, they are just three different formats.
+
+Below is the checklist with the completed exercises.
+
 ## Lecture 1
 
 - [x] Exercise 1: Machine precision
