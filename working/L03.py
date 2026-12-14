@@ -84,6 +84,7 @@ def exercise_07() -> None:
         extent=(xmin, xmax, ymin, ymax),
         aspect="equal",
         origin="lower",
+        cmap="magma",
     )
     if "burning ship" in fractal.lower():
         ax.invert_yaxis()
