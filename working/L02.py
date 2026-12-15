@@ -1,4 +1,8 @@
+import os
+import zipfile
+
 import numpy as np
+import requests
 
 
 def exercise_01() -> None:
@@ -26,10 +30,29 @@ def exercise_06() -> None:
             int(file.read(15)) / int("9" * 15),
         )
 
+    def download() -> None:
+        url = "https://files.pilookup.com/pi/1-100000000.zip"
+
+        response = requests.get(url, stream=True)
+        response.raise_for_status()
+
+        with open("1-100000000.zip", "wb") as file:
+            for chunk in response.iter_content(chunk_size=1024 * 1024):
+                if chunk:
+                    file.write(chunk)
+
+    filename = "1-100000000.zip"
+    if not os.path.exists(filename.replace("zip", "txt")):
+        if not os.path.exists(filename):
+            print("Downloading first 100 000 000 digits of pi...")
+            download()
+            print("Download finished.")
+
+        with zipfile.ZipFile(filename, "r") as zip_f:
+            zip_f.extractall(".")
+
     rng = np.random.default_rng()
-    with open(
-        "1-100000000.txt"
-    ) as file:  # from https://files.pilookup.com/pi/1-100000000.zip
+    with open("1-100000000.txt") as file:
         file.read(rng.integers(50, 100, dtype=int))
 
         samples = 100_000
