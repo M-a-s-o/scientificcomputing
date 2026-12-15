@@ -10,19 +10,21 @@ def exercise_01() -> None:
     def gauss(x: np.ndarray) -> np.ndarray:
         return np.exp(-x * x)
 
+    true = 1.7724538509027909507649211099378135487891563769
+    print("True value: 1.7724538509027909507649211099378135487891563769")
+
     integral = scipy.integrate.quad(gauss, -5, 5)
     integral = cast(tuple[float, float], integral)  # make type checker happy
     print("Quadrature:", integral[0], "+/-", integral[1])
+    print("z-score   :", (integral[0] - true) / integral[1])
 
-    true = 1.7724538509027909507649211099378135487891563769
-    print("True value = 1.7724538509027909507649211099378135487891563769")
-
+    print("Simpson:")
     Ns = np.pow(2, np.arange(3, 10))
     last_error = None
     errs: list[float] = []
     for N in Ns:
         x = np.linspace(-5, 5, N)
-        f = np.exp(-x * x)
+        f = gauss(x)
 
         integral = scipy.integrate.simpson(f, x)
         integral = cast(float, integral)  # make type checker happy
@@ -77,12 +79,10 @@ def exercise_06() -> None:
     rng = np.random.default_rng(123)
     for dim in dims:
         hil = hilbert(dim)
-        # print("Condition number:", np.linalg.cond(hil))
         x = rng.random(dim)
         b = hil @ x
         x_scipy = scipy.linalg.solve(hil, b)
         diff = np.max(np.abs(x - x_scipy))
-        # print("Maximum absolute difference:", diff)
         diffs.append(diff)
     plt.plot(dims, diffs, "o-")
     plt.xlabel("Matrix size")
