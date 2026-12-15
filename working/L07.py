@@ -34,17 +34,22 @@ def exercise_01() -> None:
     print("Exercise 01:")
     rng = np.random.default_rng(123)
 
-    def simulate_chain(rng, transition_matrix, state, num_samples):
+    def simulate_chain(
+        rng: np.random.Generator,
+        transition_matrix: np.ndarray,
+        state: np.int64,
+        num_samples: int,
+    ):
         distribution = np.zeros(3, dtype=np.int64)
         cumulative_mat = np.cumsum(transition_matrix, axis=0)
         for _ in range(num_samples):
             r = rng.random()
             if r <= cumulative_mat[0, state]:
-                state = 0
+                state = np.int64(0)
             elif cumulative_mat[0, state] < r <= cumulative_mat[1, state]:
-                state = 1
+                state = np.int64(1)
             else:  # cumulative_mat[1, state] < r <= cumulative_mat[2, state]:
-                state = 2
+                state = np.int64(2)
             distribution[state] += 1
         return distribution / distribution.sum()
 
@@ -75,7 +80,7 @@ def exercise_01() -> None:
             nb.typeof(rng),
             nb.typeof(transition_matrix),
             nb.typeof(state),
-            nb.types.int32,
+            nb.types.int64,
         ),
         nopython=True,
     )(simulate_chain)
