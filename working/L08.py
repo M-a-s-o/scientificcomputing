@@ -99,7 +99,7 @@ def get_counts(
 def L03_exercise_07() -> None:
     print("Exercise 7:")
     fractal = "mandelbrot"
-    fractal = "burning ship"
+    # fractal = "burning ship"
     Nmax = 128
     Nx = 1280
     Ny = 720
