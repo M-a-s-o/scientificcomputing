@@ -28,7 +28,8 @@ def exercise_02() -> None:
     random_list = [random.randint(0, 9) for _ in range(10)]
 
     for i, num in enumerate(random_list):
-        print(f"Match: {num} and {i}")
+        if num == i:
+            print(f"Match: {num} and {i}")
 
 
 def exercise_03() -> None:
