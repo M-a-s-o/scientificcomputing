@@ -60,9 +60,10 @@ def exercise_06() -> None:
         sum = 0  # Estimate integral sqrt(1-x**2) dx over [0,1]
         for _ in range(samples):
             x, y = get_point(file)
-            if x * x + y * y <= 1.0:
+            x2, y2 = x * x, y * y
+            if x2 + y2 <= 1.0:
                 count_area += 1
-            sum += np.sqrt(1.0 - x * x) + np.sqrt(1.0 - y * y)
+            sum += np.sqrt(1.0 - x2) + np.sqrt(1.0 - y2)
 
     print("pi            :", np.pi)
     print("Area method   :", count_area / samples * 4)
