@@ -158,9 +158,9 @@ def exercise_04() -> None:
         L03.exercise_07()
     # Print top 5
     pstats.Stats(pr).sort_stats("tottime").print_stats(5)
-    # Bottleneck: masked complex-array loop.
+    # Bottleneck: masked complex-array loop
     # Real arithmetic per pixel avoids both the complex type and
-    # the temporary arrays.
+    # the temporary arrays
 
     ### Fast
     L03_exercise_07()  # Warm-up, compile with Numba
