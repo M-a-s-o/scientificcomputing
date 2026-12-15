@@ -51,10 +51,9 @@ def exercise_03() -> None:
     # Manual way
     new_titles: list[str] = []
     for title in titles:
-        new_title: str
         new_title_words: list[str] = []
         for word in title.split():
-            new_word: str = chr(ord(word[0]) - 32) + word[1:]  # Assume [a-z]
+            new_word = chr(ord(word[0]) - 32) + word[1:]  # Assume [a-z]
             new_title_words.append(new_word)
         new_title = " ".join(new_title_words)
         new_titles.append(new_title)
