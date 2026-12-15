@@ -65,6 +65,8 @@ def exercise_06() -> None:
                 count_area += 1
             sum += np.sqrt(1.0 - x2) + np.sqrt(1.0 - y2)
 
+    print("Samples       :", samples, "(x2 for integration)")
+    print("Digits used   :", samples*15*2)
     print("pi            :", np.pi)
     print("Area method   :", count_area / samples * 4)
     print("MC integration:", sum / (2 * samples) * 4)
