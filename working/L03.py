@@ -19,13 +19,13 @@ def exercise_02() -> None:
         "Neptune",
         "Pluto",
     ]
-    plt.scatter(period, sM_ax)
+    plt.scatter(sM_ax, period)
     plt.xscale("log")
-    plt.xlabel("Period/years")
+    plt.xlabel("Semi-major axis/AU")
     plt.yscale("log")
-    plt.ylabel("Semi-major axis/AU")
+    plt.ylabel("Period/years")
     for name, per, sm in zip(names, period, sM_ax):
-        plt.annotate(name, (per + np.pow(10, np.log10(per)) * 0.1, sm))
+        plt.annotate(name, (sm + np.pow(10, np.log10(sm)) * 0.1, per))
     plt.show()
 
 
